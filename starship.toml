@@ -1,0 +1,203 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+
+format = """
+[](chill-night-dark-purple)\
+$os\
+$username\
+[](bg:chill-night-dark-green fg:chill-night-dark-purple)\
+$directory\
+[](bg:chill-night-yellow fg:chill-night-dark-green)\
+$git_branch\
+$git_status\
+[](fg:chill-night-yellow bg:chill-night-orange)\
+$c\
+$rust\
+$golang\
+$nodejs\
+$php\
+$java\
+$kotlin\
+$haskell\
+$python\
+${custom.dotnet_short}\
+[](fg:chill-night-orange bg:chill-night-dark-blue)\
+$conda\
+[](fg:chill-night-dark-blue bg:chill-night-red)\
+$time\
+[ ](fg:chill-night-red)\
+$cmd_duration\
+$line_break\
+$character"""
+
+palette = 'chill_night_mode'
+
+[os]
+disabled = false
+style = "bg:chill-night-dark-purple fg:chill-night-black"
+
+[os.symbols]
+Windows = ""
+Ubuntu = "󰕈"
+SUSE = ""
+Raspbian = "󰐿"
+Mint = "󰣭"
+Macos = "󰀵"
+Manjaro = ""
+Linux = "󰌽"
+Gentoo = "󰣨"
+Fedora = "󰣛"
+Alpine = ""
+Amazon = ""
+Android = ""
+AOSC = ""
+Arch = "󰣇"
+Artix = "󰣇"
+CentOS = ""
+Debian = "󰣚"
+Redhat = "󱄛"
+RedHatEnterprise = "󱄛"
+
+[username]
+show_always = true
+style_user = "bg:chill-night-dark-purple fg:chill-night-black"
+style_root = "bg:chill-night-dark-purple fg:chill-night-black"
+format = '[ $user]($style)'
+
+[directory]
+style = "bg:chill-night-dark-green fg:chill-night-black"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"Developer" = "󰲋 "
+
+[git_branch]
+symbol = ""
+style = "bg:chill-night-yellow"
+format = '[[ $symbol $branch ](fg:chill-night-black bg:chill-night-yellow)]($style)'
+
+[git_status]
+style = "bg:chill-night-yellow"
+format = '[[($all_status$ahead_behind )](fg:chill-night-black bg:chill-night-yellow)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:chill-night-orange"
+format = '[[ $symbol( $version) ](fg:chill-night-black bg:chill-night-orange)]($style)'
+
+[c]
+symbol = " "
+style = "bg:chill-night-orange"
+format = '[[ $symbol( $version) ](fg:chill-night-black bg:chill-night-orange)]($style)'
+
+[rust]
+symbol = ""
+style = "bg:chill-night-orange"
+format = '[[ $symbol( $version) ](fg:chill-night-black bg:chill-night-orange)]($style)'
+
+[golang]
+symbol = ""
+style = "bg:chill-night-orange"
+format = '[[ $symbol( $version) ](fg:chill-night-black bg:chill-night-orange)]($style)'
+
+[php]
+symbol = ""
+style = "bg:chill-night-orange"
+format = '[[ $symbol( $version) ](fg:chill-night-black bg:chill-night-orange)]($style)'
+
+[java]
+symbol = " "
+style = "bg:chill-night-orange"
+format = '[[ $symbol( $version) ](fg:chill-night-black bg:chill-night-orange)]($style)'
+
+[kotlin]
+symbol = ""
+style = "bg:chill-night-orange"
+format = '[[ $symbol( $version) ](fg:chill-night-black bg:chill-night-orange)]($style)'
+
+[haskell]
+symbol = ""
+style = "bg:chill-night-orange"
+format = '[[ $symbol( $version) ](fg:chill-night-black bg:chill-night-orange)]($style)'
+
+[python]
+symbol = ""
+style = "bg:chill-night-orange"
+format = '[[ $symbol( $version)(\(#$virtualenv\)) ](fg:chill-night-black bg:chill-night-orange)]($style)'
+
+[custom.dotnet_short]
+detect_extensions = ['csproj', 'sln']
+symbol = "󰌛"
+style = "bg:chill-night-orange fg:chill-night-black"
+command = "dotnet --version | cut -d'-' -f1"
+format = "[ $symbol($output) ]($style)"
+
+[dotnet]
+disabled = true
+
+[docker_context]
+symbol = ""
+style = "bg:chill-night-dark-blue"
+format = '[[ $symbol( $context) ](fg:chill-night-black bg:chill-night-blue)]($style)'
+
+[conda]
+symbol = "  "
+style = "fg:chill-night-black bg:chill-night-dark-blue"
+format = '[$symbol$environment ]($style)'
+ignore_base = false
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:chill-night-red"
+format = '[[  $time ](fg:chill-night-black bg:chill-night-red)]($style)'
+
+[line_break]
+disabled = false
+
+[character]
+disabled = false
+success_symbol = '[❯](bold fg:chill-night-dark-green)'
+error_symbol = '[❯](bold fg:chill-night-red)'
+vimcmd_symbol = '[❮](bold fg:chill-night-dark-green)'
+vimcmd_replace_one_symbol = '[❮](bold fg:chill-night-red)'
+vimcmd_replace_symbol = '[❮](bold fg:chill-night-red)'
+vimcmd_visual_symbol = '[❮](bold fg:chill-night-yellow)'
+
+[cmd_duration]
+show_milliseconds = true
+format = " in $duration "
+style = "bg:chill-night-red"
+disabled = false
+show_notifications = true
+min_time_to_notify = 45000
+
+[palettes.chill_night_mode]
+chill-night-black = "#0f0e0f"
+chill-night-black-02 = "#171717"
+chill-night-dark-gray = "#0f0f0f"
+chill-night-gray = "#58585a"
+chill-night-light-gray = "#a1a1a1"
+chill-night-white = "#fdfdfd"
+chill-night-red = "#fb779c"
+chill-night-orange = "#ee8d5e"
+chill-night-yellow = "#f5f543"
+chill-night-green = "#65de9ffd"
+chill-night-blue = "#61afef"
+chill-night-purple = "#dd7be5"
+chill-night-pink = "#ecafda"
+chill-night-dark-blue = "#2472c8"
+chill-night-dark-purple = "#9c0e8c"
+chill-night-dark-teal = "#08cad3" 
+chill-night-dark-green = "#017304" 
+chill-night-light-yellow = "#fdfdfd"
+chill-night-light-blue = "#67fdf6"
+chill-night-light-red = "#f44747"
+chill-night-light-green = "#42fd4ebd"
